@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workday AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Workday AI</h1>
+      <p class="sub">Autonomous Job Application Agent</p>
+    </header>
+
+    <section class="card">
+      <label for="resumeFile">Your Resume (PDF)</label>
+      <input id="resumeFile" type="file" accept=".pdf,application/pdf" />
+      <div class="row">
+        <button id="autofillBtn" type="button" class="secondary">1-Click Apply</button>
+      </div>
+      <p id="resumeMeta" class="muted"></p>
+      
+      <div class="auto-toggle">
+        <input type="checkbox" id="fullAutoMode" checked />
+        <label for="fullAutoMode">Enable Full Autonomous Mode</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Job Portals</h2>
+      <div class="portal-grid">
+        <button type="button" class="portal-btn" data-url="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite">NVIDIA</button>
+        <button type="button" class="portal-btn" data-url="https://netflix.wd1.myworkdayjobs.com/Netflix_Careers">Netflix</button>
+        <button type="button" class="portal-btn" data-url="https://remitly.wd5.myworkdayjobs.com/remitly_careers">Remitly</button>
+        <button type="button" class="portal-btn" data-url="https://www.linkedin.com/jobs">LinkedIn</button>
+        <button type="button" class="portal-btn" data-url="https://www.indeed.com/">Indeed</button>
+        <button type="button" class="portal-btn" data-url="https://www.naukri.com/">Naukri</button>
+      </div>
+    </section>
+
+    <button type="button" id="dashboardBtn" class="dashboard-btn">View Audit Dashboard</button>
+    <p id="status" class="status" role="status"></p>
+
+    <!-- Hidden Settings (Advanced) -->
+    <details style="margin-top: 16px; font-size: 11px; color: var(--text-secondary);">
+      <summary style="cursor: pointer;">Developer Settings</summary>
+      <div class="card" style="margin-top: 8px;">
+        <label for="apiBaseUrl">API base URL</label>
+        <input id="apiBaseUrl" type="text" placeholder="http://127.0.0.1:5050" />
+        <button id="saveSettings" type="button" class="ghost small">Save API</button>
+      </div>
+    </details>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+#wai-review-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 340px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  z-index: 2147483646;
+  background: #111820;
+  color: #e8eef4;
+  border: 1px solid #2c3642;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+}
+
+#wai-review-panel .wai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px 0;
+}
+
+#wai-review-panel .wai-close {
+  border: 0;
+  background: transparent;
+  color: #8b9aab;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#wai-review-panel .wai-meta {
+  margin: 6px 14px 10px;
+  color: #8b9aab;
+}
+
+#wai-review-panel .wai-steps {
+  margin: 8px 14px 0;
+  padding-left: 18px;
+  color: #c9d4e0;
+  line-height: 1.45;
+}
+
+#wai-review-panel .wai-help {
+  margin: 0 14px 14px;
+  color: #8b9aab;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#wai-review-panel .wai-list {
+  padding: 0 14px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+#wai-review-panel .wai-row {
+  border-top: 1px solid #2c3642;
+  padding: 8px 0;
+}
+
+#wai-review-panel .wai-label {
+  color: #8b9aab;
+  margin-bottom: 2px;
+}
+
+#wai-review-panel .wai-value {
+  word-break: break-word;
+}
+
+#wai-review-panel .wai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+#wai-review-panel button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+}
+
+#wai-review-panel .wai-secondary {
+  background: #1f9d6d;
+}
+
+#wai-review-panel .wai-ghost {
+  background: transparent;
+  border: 1px solid #2c3642;
+  color: #e8eef4;
+}
+
+#wai-review-panel .wai-danger {
+  background: #d64545;
+}
+
+#wai-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: #1a222c;
+  color: #e8eef4;
+  border: 1px solid #2c3642;
+  border-radius: 999px;
+  padding: 10px 16px;
+  z-index: 2147483647;
+  opacity: 0;
+  transition: 0.2s ease;
+  pointer-events: none;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+}
+
+#wai-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

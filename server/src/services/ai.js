@@ -65,6 +65,7 @@ async function chatJson(system, user, temperature = 0.1) {
       response = await getClient().chat.completions.create({
         model: config.openaiModel,
         temperature,
+        max_tokens: 1500,
         response_format: { type: 'json_object' },
         messages,
       });
@@ -77,6 +78,7 @@ async function chatJson(system, user, temperature = 0.1) {
       response = await getClient().chat.completions.create({
         model: config.openaiModel,
         temperature,
+        max_tokens: 1500,
         messages,
       });
     }
@@ -181,9 +183,25 @@ export async function mapFieldsWithAi(resume, fields) {
   // batch large forms so prompts stay manageable
   const BATCH = 25;
   const mapped = [];
+  const aiFields = [];
 
-  for (let i = 0; i < fields.length; i += BATCH) {
-    const batch = fields.slice(i, i + BATCH);
+  for (const f of fields) {
+    if (f.type === 'file' || f.label.toLowerCase().includes('resume') || f.label.toLowerCase().includes('cv') || f.label.toLowerCase().includes('upload')) {
+      mapped.push({
+        id: f.id,
+        value: 'UPLOAD_RESUME',
+        confidence: 1,
+        source: 'generated',
+        skip: false,
+        reason: 'Auto-mapped file upload'
+      });
+    } else {
+      aiFields.push(f);
+    }
+  }
+
+  for (let i = 0; i < aiFields.length; i += BATCH) {
+    const batch = aiFields.slice(i, i + BATCH);
 
     const system = `You map Workday application fields to resume data.
 For each field return the best value from the resume, or a short sensible answer for custom questions.
@@ -203,7 +221,9 @@ Return JSON:
 Rules:
 - Prefer exact resume facts over invented ones.
 - If unsure and the field looks optional, set skip=true and value="".
-- For yes/no legal questions you cannot know, skip unless resume clearly implies an answer.
+- If a field is explicitly marked as REQUIRED (required: true), DO NOT skip it. If you cannot find the answer in the resume, provide the most likely safe default (e.g., "LinkedIn" for "How did you hear about us", "No" for previous employment).
+- For yes/no legal questions you cannot know, skip unless resume clearly implies an answer, UNLESS it is required, in which case guess "No" or the safest option.
+- If the form has a separate "Country Phone Code" field, DO NOT include the country code (like +91 or +1) in the "Phone Number" field. Provide only the local number.
 - Do not overwrite with placeholders like N/A unless the label asks for it.
 - Keep values short and form-friendly.`;
 

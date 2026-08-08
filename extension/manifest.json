@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Workday AI",
+  "version": "2.0.0",
+  "description": "Autonomous AI Agent for Job Applications",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
+  "host_permissions": [
+    "http://localhost:5050/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Workday AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "js": [
+        "content/adapters/WorkdayAdapter.js",
+        "content/adapters/LinkedInAdapter.js",
+        "content/adapters/IndeedAdapter.js",
+        "content/jobScanner.js",
+        "content/formScanner.js",
+        "content/fieldFiller.js",
+        "content/navigator.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

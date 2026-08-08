@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workday AI Audit Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <h2>Workday AI</h2>
+        </div>
+        <nav>
+            <a href="#" class="active">Audit History</a>
+            <a href="#">Settings</a>
+        </nav>
+    </div>
+
+    <main class="content">
+        <header>
+            <h1>Application Audit History</h1>
+            <p>Review the exact actions taken by the autonomous AI agent across all job platforms.</p>
+        </header>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Applied</h3>
+                <p id="totalApplied">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Fields Mapped</h3>
+                <p id="totalFields">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Match Score</h3>
+                <p>94%</p>
+            </div>
+        </div>
+
+        <div class="history-container">
+            <h2>Recent Runs</h2>
+            <div id="historyList" class="history-list">
+                <!-- Javascript will inject history items here -->
+                <div class="empty-state">No history recorded yet. Run the Workday AI agent!</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Detailed Audit Log -->
+    <div id="auditModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Audit Log</h2>
+            <p id="modalMeta" class="modal-meta"></p>
+            <div class="log-container">
+                <table id="auditTable">
+                    <thead>
+                        <tr>
+                            <th>Field Label</th>
+                            <th>AI Mapped Value</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditTableBody">
+                        <!-- Javascript will inject logs here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
